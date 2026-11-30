@@ -25,8 +25,8 @@ export interface LexidOptions {
   segments?: Segments
   /** Separator between all segments. Defaults to '-'. */
   separator?: string
-  /** Receives the selected words. Defaults to six lowercase alphanumeric characters. */
-  suffix?: SuffixGenerator
+  /** Set to false to omit the suffix, or pass a callback. Defaults to six lowercase alphanumeric characters. */
+  suffix?: SuffixGenerator | false
   /** Maximum length including separators and suffix. Defaults to 63. */
   maxLength?: number
 }
@@ -34,4 +34,6 @@ export interface LexidOptions {
 export interface LexidValidateOptions {
   separator?: string
   maxLength?: number
+  /** Whether to expect a final suffix segment. Defaults to true. */
+  hasSuffix?: boolean
 }

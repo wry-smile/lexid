@@ -35,14 +35,14 @@ const { lexid } = require('@wry-smile/lexid')
 
 ```ts
 import { isLexid, lexid, lexids } from '@wry-smile/lexid'
-import { fourSegmentPatterns, pickPattern } from '@wry-smile/lexid/patterns'
+import { threeWordPatterns, pickPattern } from '@wry-smile/lexid/patterns'
 
-const id = lexid({ segments: pickPattern(fourSegmentPatterns) })
+const id = lexid({ segments: pickPattern(threeWordPatterns) })
 isLexid(id) // true
 const names = lexids(20)
 ```
 
-使用 `fiveSegmentPatterns` 可固定为五段。`defaultPatterns` 包含两组默认模板。自定义模板是有序词库数组，`pickPattern` 会跳过空模板和包含空词库的模板。
+`threeWordPatterns` 和 `fourWordPatterns` 分别提供三个和四个单词段。启用后缀时，总段数加一。`defaultPatterns` 包含两组默认模板。自定义模板是有序词库数组，`pickPattern` 会跳过空模板和包含空词库的模板。
 
 用普通数组定义自己的模板集合。
 
@@ -66,7 +66,7 @@ lexid({ segments: pickPattern(patterns) })
 
 ## 组合词库与自定义规则
 
-从根入口或 `@wry-smile/lexid/dictionaries` 导入 28 个[内置词库](skills/lexid/references/dictionaries.md)。可以用 `filter` 根据字符位置或长度筛选，用展开运算符合并词库，也可以直接传入自己的数组。词库至少包含一个单词。单元素数组可固定一段，总段数等于词库数加一。
+从根入口或 `@wry-smile/lexid/dictionaries` 导入 28 个[内置词库](skills/lexid/references/dictionaries.md)。可以用 `filter` 根据字符位置或长度筛选，用展开运算符合并词库，也可以直接传入自己的数组。`segments[i]` 是第 `i + 1` 段的候选词库，每段独立抽词。词库至少包含一个单词。单元素数组可固定一段，启用后缀时，总段数等于词库数加一。
 
 ```ts
 import { adjectives, domains, isLexid, lexid, technologies } from '@wry-smile/lexid'
@@ -86,9 +86,42 @@ const id = lexid({
 isLexid(id, { separator: '_' }) // true
 ```
 
+保留内置语义模板时，可以先对模板集合 `map`，逐段 `filter` 候选词，再调用 `pickPattern`。例如给 `fourWordPatterns` 的四个单词段分别设置长度上限。后缀独立配置。参见[逐段筛选内置模板](skills/lexid/references/customization.md#filter-built-in-templates-by-position)。
+
 连接符支持 `-`、`_`、`.` 和 `~`。单词段只允许小写 ASCII 字母，后缀回调须同步返回小写 ASCII 字母数字。结果超长会抛出错误。若所有结果都必须满足上限，请提前限制每段单词和后缀长度。
 
 `isLexid` 校验结构和长度。使用自定义格式时，请传入与生成时相同的连接符和上限。[API 参考](skills/lexid/references/api.md)列出了导出类型、默认值和错误行为。
+
+## 单词段怎么排列
+
+想让名字读起来像英文短语，可以先放修饰词或背景词，最后放要描述的对象。如果主要在列表里查找或排序，就把最常用的筛选字段放在第一段，比如环境或服务名。
+
+| 用途         | 词库顺序                                  | 示例                   |
+| ------------ | ----------------------------------------- | ---------------------- |
+| 易读的资源名 | `adjectives` → `technologies` → `domains` | `silent-cloud-engine`  |
+| 自然风格     | `colors` → `nature` → `animals`           | `silver-forest-wolf`   |
+| 按环境归类   | `['staging']` → `domains` → `modifiers`   | `staging-worker-prime` |
+
+```ts
+import { domains, lexid, modifiers } from '@wry-smile/lexid'
+
+lexid({
+  segments: [['staging'], domains.filter((word) => word.length <= 6), modifiers],
+  suffix: false,
+})
+```
+
+## 省略后缀
+
+设置 `suffix: false` 可只生成单词段。校验这类名称时，传入 `hasSuffix: false`。
+
+```ts
+import { isLexid, lexid } from '@wry-smile/lexid'
+
+const id = lexid({ segments: [['cloud'], ['engine']], suffix: false })
+// cloud-engine
+isLexid(id, { hasSuffix: false }) // true
+```
 
 ## 独立随机工具
 

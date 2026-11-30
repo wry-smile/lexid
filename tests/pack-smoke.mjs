@@ -85,7 +85,7 @@ try {
       ${statement('randomTools', packageName + '/random')}
 
       const options: api.LexidOptions = {
-        segments: patterns.pickPattern(patterns.fiveSegmentPatterns),
+        segments: patterns.pickPattern(patterns.fourWordPatterns),
         suffix: api.defaultSuffix,
       }
       const value: string = api.lexid(options)
@@ -93,6 +93,12 @@ try {
         throw new Error('Unexpected result: ' + value)
       if (api.adjectives !== dictionaries.adjectives || api.random !== randomTools.random)
         throw new Error('Subpaths and root exports disagree')
+      const withoutSuffix = api.lexid({ ...options, suffix: false })
+      if (!api.isLexid(withoutSuffix, { hasSuffix: false }) || withoutSuffix.split('-').length !== 4)
+        throw new Error('Expected four word segments with no suffix')
+      if (api.fiveSegmentPatterns !== patterns.fourWordPatterns
+        || api.fourSegmentPatterns !== patterns.threeWordPatterns)
+        throw new Error('Legacy pattern exports disagree')
       if (api.lexids(2).length !== 2 || !/^[0-9]{3}$/.test(randomTools.random.numeric(3)))
         throw new Error('Unexpected batch or random result')
     `,

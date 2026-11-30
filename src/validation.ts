@@ -12,7 +12,9 @@ export function isSuffix(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0 && !invalidSuffixCharacter.test(value)
 }
 
-export function formatOptions(options: LexidValidateOptions): Required<LexidValidateOptions> {
+export function formatOptions(
+  options: LexidValidateOptions,
+): Required<Pick<LexidValidateOptions, 'separator' | 'maxLength'>> {
   if (options === null || typeof options !== 'object' || Array.isArray(options))
     throw new TypeError('options must be an object')
 
@@ -43,9 +45,13 @@ export function validateSegments(segments: Segments): void {
 
 export function isLexid(value: string, options: LexidValidateOptions = {}): boolean {
   const { separator, maxLength } = formatOptions(options)
+  const { hasSuffix = true } = options
+  if (typeof hasSuffix !== 'boolean') throw new TypeError('hasSuffix must be a boolean')
   if (typeof value !== 'string' || value.length > maxLength) return false
 
   const parts = value.split(separator)
+  if (!hasSuffix) return parts.every(isWord)
+
   const suffix = parts.pop()
   return parts.length > 0 && isSuffix(suffix) && parts.every(isWord)
 }

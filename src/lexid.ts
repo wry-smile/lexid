@@ -7,7 +7,8 @@ import { formatOptions, isLexid, isSuffix, validateSegments } from './validation
 export function lexid(options: LexidOptions = {}): string {
   const { separator, maxLength } = formatOptions(options)
   const { suffix = defaultSuffix } = options
-  if (typeof suffix !== 'function') throw new TypeError('suffix must be a function')
+  if (suffix !== false && typeof suffix !== 'function')
+    throw new TypeError('suffix must be false or a function')
   const { segments = pickPattern(defaultPatterns) } = options
   validateSegments(segments)
 
@@ -16,18 +17,22 @@ export function lexid(options: LexidOptions = {}): string {
     const dictionary = segments[index]
     words.push(dictionary[random.int(dictionary.length)])
   }
-  const tail = suffix(Object.freeze({ words: Object.freeze(words), random }))
-  if (!isSuffix(tail))
-    throw new TypeError(
-      'suffix must return a nonempty string containing lowercase ASCII letters and digits only',
-    )
+  let parts = words
+  if (suffix !== false) {
+    const tail = suffix(Object.freeze({ words: Object.freeze(words), random }))
+    if (!isSuffix(tail))
+      throw new TypeError(
+        'suffix must return a nonempty string containing lowercase ASCII letters and digits only',
+      )
+    parts = [...words, tail]
+  }
 
-  const value = [...words, tail].join(separator)
+  const value = parts.join(separator)
   if (value.length > maxLength)
     throw new RangeError(
       `Generated identifier length ${value.length} exceeds maxLength ${maxLength}`,
     )
-  if (!isLexid(value, { separator, maxLength }))
+  if (!isLexid(value, { separator, maxLength, hasSuffix: suffix !== false }))
     throw new TypeError('Generated identifier contains an invalid segment')
   return value
 }

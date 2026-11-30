@@ -6,6 +6,8 @@ export {
   defaultPatterns,
   fourSegmentPatterns,
   fiveSegmentPatterns,
+  threeWordPatterns,
+  fourWordPatterns,
   pickPattern,
 } from './patterns/index.js'
 export * from './dictionaries/index.js'

@@ -74,6 +74,10 @@ describe('lexids', () => {
     expect(() => lexids(count as number)).toThrow(/count/)
   })
 
+  it('supports a batch without suffixes', () => {
+    expect(lexids(3, { segments: [['cloud']], suffix: false })).toEqual(['cloud', 'cloud', 'cloud'])
+  })
+
   it('propagates a callback failure without generating later entries', () => {
     let calls = 0
     const error = new Error('failure')

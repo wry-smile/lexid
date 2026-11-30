@@ -44,15 +44,15 @@ The default separator is `-` and the complete identifier can contain up to
 
 ```ts
 import { isLexid, lexid, lexids } from '@wry-smile/lexid'
-import { fiveSegmentPatterns, pickPattern } from '@wry-smile/lexid/patterns'
+import { fourWordPatterns, pickPattern } from '@wry-smile/lexid/patterns'
 
-const id = lexid({ segments: pickPattern(fiveSegmentPatterns) })
+const id = lexid({ segments: pickPattern(fourWordPatterns) })
 isLexid(id) // true
 const names = lexids(20)
 ```
 
-Use `fourSegmentPatterns` for four total segments. `defaultPatterns` combines
-both collections. A custom template is an ordered array of dictionaries, and
+Use `threeWordPatterns` for three word segments or `fourWordPatterns` for four.
+The default suffix adds one segment. `defaultPatterns` combines both collections. A custom template is an ordered array of dictionaries, and
 `pickPattern` selects among templates with nonempty dictionaries.
 
 Define a custom template set with ordinary arrays.
@@ -80,7 +80,7 @@ lexid({ segments: pickPattern(patterns) })
 Use the 28 [built-in dictionaries](skills/lexid/references/dictionaries.md)
 from the root entry or `@wry-smile/lexid/dictionaries`. Mix them with your own arrays
 using `filter` and spread. Each dictionary must contain at least one word.
-Use a single-item dictionary to fix a segment. The suffix adds one segment
+Use a single-item dictionary to fix a segment. By default, the suffix adds one segment
 to any number of word segments.
 
 ```ts
@@ -109,6 +109,39 @@ of each dictionary candidate and the suffix before generating.
 `isLexid` checks structure and length. Match its separator and maximum length
 to the generation settings. See the [API reference](skills/lexid/references/api.md)
 for the public types, defaults, and errors.
+
+## Arrange word segments
+
+For English-style names, put broad descriptors first and the object being
+named last. For operational names, put the field you scan or sort by first,
+such as the environment or service.
+
+| Goal                   | Dictionary order                        | Example                |
+| ---------------------- | --------------------------------------- | ---------------------- |
+| Readable resource name | `adjectives`, `technologies`, `domains` | `silent-cloud-engine`  |
+| Nature-inspired name   | `colors`, `nature`, `animals`           | `silver-forest-wolf`   |
+| Group by environment   | `['staging']`, `domains`, `modifiers`   | `staging-worker-prime` |
+
+```ts
+import { domains, lexid, modifiers } from '@wry-smile/lexid'
+
+lexid({
+  segments: [['staging'], domains.filter((word) => word.length <= 6), modifiers],
+  suffix: false,
+})
+```
+
+## Omit the suffix
+
+Set `suffix: false` to generate only the word segments. Use `hasSuffix: false` to validate names in this format.
+
+```ts
+import { isLexid, lexid } from '@wry-smile/lexid'
+
+const id = lexid({ segments: [['cloud'], ['engine']], suffix: false })
+// cloud-engine
+isLexid(id, { hasSuffix: false }) // true
+```
 
 ## Use secure random tools directly
 
