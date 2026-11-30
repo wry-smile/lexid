@@ -30,3 +30,13 @@ it('throws for invalid configuration', () => {
   for (const maxLength of [0, -1, NaN, Infinity, 2 ** 53])
     expect(() => isLexid('word-x', { maxLength })).toThrow(/maxLength/)
 })
+
+it('validates identifiers consisting solely of word segments', () => {
+  const options = { hasSuffix: false, separator: '_' }
+  expect(isLexid('cloud', options)).toBe(true)
+  expect(isLexid('cloud_engine', { ...options, maxLength: 12 })).toBe(true)
+  expect(isLexid('cloud_engine', { ...options, maxLength: 11 })).toBe(false)
+  for (const value of ['', 'cloud_', '_cloud', 'cloud__engine', 'cloud_a1', 'cloud\n'])
+    expect(isLexid(value, options)).toBe(false)
+  expect(() => isLexid('cloud', { hasSuffix: null as never })).toThrow(/hasSuffix/)
+})

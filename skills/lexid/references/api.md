@@ -4,15 +4,15 @@ The root entry exports the functions, data, and types below. Use
 `@wry-smile/lexid/dictionaries`, `@wry-smile/lexid/patterns`, and `@wry-smile/lexid/random` to import those
 modules independently. Both ESM and CommonJS are supported.
 
-| Export                                                            | Contract                                                                                                                                                                                                                       |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `lexid(options?: LexidOptions): string`                           | Samples an ordered set of word dictionaries and appends a suffix. Defaults to a uniformly chosen built-in template.                                                                                                            |
-| `lexids(count: number, options?: LexidOptions): string[]`         | Generates independently per entry, with a fresh default pattern and suffix invocation per entry. Count must be a nonnegative safe integer and fit in a JavaScript array. Zero returns an empty array. Duplicates are possible. |
-| `isLexid(value: string, options?: LexidValidateOptions): boolean` | Checks at least one lowercase ASCII word, one lowercase ASCII alphanumeric suffix, separators, and total length. Invalid values return false. Invalid options throw.                                                           |
-| `pickPattern(patterns: Patterns): Pattern`                        | Uniformly selects an original nonempty template with nonempty dictionary arrays. Throws if no eligible pattern exists. The generator validates the words.                                                                      |
-| `defaultSuffix: SuffixGenerator`                                  | Generates six lowercase alphanumeric characters with the context's random tools.                                                                                                                                               |
-| `defaultPatterns`, `fourSegmentPatterns`, `fiveSegmentPatterns`   | Frozen collections of frozen dictionary combinations.                                                                                                                                                                          |
-| Dictionary exports                                                | Frozen arrays of lowercase ASCII words. See [dictionary categories](dictionaries.md).                                                                                                                                          |
+| Export                                                            | Contract                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lexid(options?: LexidOptions): string`                           | Samples an ordered set of word dictionaries and appends a suffix by default. Defaults to a uniformly chosen built-in template.                                                                                                                  |
+| `lexids(count: number, options?: LexidOptions): string[]`         | Generates independently per entry, with a fresh default pattern and one suffix invocation per entry when enabled. Count must be a nonnegative safe integer and fit in a JavaScript array. Zero returns an empty array. Duplicates are possible. |
+| `isLexid(value: string, options?: LexidValidateOptions): boolean` | Checks at least one lowercase ASCII word, one lowercase ASCII alphanumeric suffix by default, plus separators and total length. Invalid values return false. Invalid options throw.                                                             |
+| `pickPattern(patterns: Patterns): Pattern`                        | Uniformly selects an original nonempty template with nonempty dictionary arrays. Throws if no eligible pattern exists. The generator validates the words.                                                                                       |
+| `defaultSuffix: SuffixGenerator`                                  | Generates six lowercase alphanumeric characters with the context's random tools.                                                                                                                                                                |
+| `defaultPatterns`, `threeWordPatterns`, `fourWordPatterns`        | Frozen collections of frozen dictionary combinations.                                                                                                                                                                                           |
+| Dictionary exports                                                | Frozen arrays of lowercase ASCII words. See [dictionary categories](dictionaries.md).                                                                                                                                                           |
 
 ```ts
 import type {
@@ -42,10 +42,15 @@ void [patterns, options, sampleDigit]
 `readonly Dictionary[]`. `Patterns` is `readonly Pattern[]`. Both options
 types accept a separator (default `-`, also accepts `_`, `.`, and `~`)
 and a positive safe integer maximum length (default 63). Generation options
-also accept `segments` and a synchronous `suffix` callback.
+also accept `segments` and a synchronous `suffix` callback. Set `suffix: false`
+to omit the suffix. For validation, set `hasSuffix: false` to require only
+word segments.
 
-The generator checks every candidate, including holes in arrays. It invokes the
-suffix once after selecting words, passing a frozen context with a frozen word
+The deprecated names `fourSegmentPatterns` and `fiveSegmentPatterns` are aliases
+for `threeWordPatterns` and `fourWordPatterns`, respectively.
+
+The generator checks every candidate, including holes in arrays. When enabled,
+it invokes the suffix once after selecting words, passing a frozen context with a frozen word
 snapshot and the public `random` object. Empty or malformed suffixes and
 oversized results throw. Callback exceptions propagate directly.
 

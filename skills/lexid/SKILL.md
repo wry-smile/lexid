@@ -22,29 +22,29 @@ const instanceName = lexid()
 
 ## Choose an API
 
-| Need                                                   | API or composition                                                                     |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Default semantic identifier                            | `lexid()`                                                                              |
-| Fixed order or custom segment count                    | `lexid({ segments })`                                                                  |
-| Four or five total segments                            | `pickPattern(fourSegmentPatterns)` or `pickPattern(fiveSegmentPatterns)` as `segments` |
-| Fixed word, positional constraint, or mixed dictionary | Single-element array, `Array.filter`, or array spread                                  |
-| Custom templates                                       | `pickPattern(patterns)` as `segments`                                                  |
-| Custom separator or suffix                             | `separator` or a synchronous `suffix` callback                                         |
-| Batch or format check                                  | `lexids(count, options)` or `isLexid(value, options)`                                  |
-| Standalone secure sampling                             | `random` from `@wry-smile/lexid/random`                                                |
+| Need                                                   | API or composition                                                                |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Default semantic identifier                            | `lexid()`                                                                         |
+| Fixed order or custom segment count                    | `lexid({ segments })`                                                             |
+| Three or four word segments                            | `pickPattern(threeWordPatterns)` or `pickPattern(fourWordPatterns)` as `segments` |
+| Fixed word, positional constraint, or mixed dictionary | Single-element array, `Array.filter`, or array spread                             |
+| Custom templates                                       | `pickPattern(patterns)` as `segments`                                             |
+| Custom separator or suffix                             | `separator` or a synchronous `suffix` callback                                    |
+| Batch or format check                                  | `lexids(count, options)` or `isLexid(value, options)`                             |
+| Standalone secure sampling                             | `random` from `@wry-smile/lexid/random`                                           |
 
 ## Customize with arrays and functions
 
-Pass ordered arrays of candidate words to `segments`. The suffix adds one
-segment. Compose frozen built-in dictionaries using filtering and spreading.
+Pass ordered arrays of candidate words to `segments`. The default suffix adds one
+segment. Set `suffix: false` to omit it and validate with `hasSuffix: false`. Compose frozen built-in dictionaries using filtering and spreading.
 Check that filtered dictionaries have candidates, or use `pickPattern` to skip
 templates containing empty dictionaries. Supply fixed words in single-element
 arrays and keep each candidate intact.
 
 ## Common mistakes
 
-`segments: 5` is invalid. Pass `pickPattern(fiveSegmentPatterns)` to obtain
-five total segments. Apply filters directly to the dictionary arrays. Supply
+`segments: 5` is invalid. Pass `pickPattern(fourWordPatterns)` to obtain
+four word segments plus the default suffix. Apply filters directly to the dictionary arrays. Supply
 a callback such as `({ random }) => random.numeric(8)` for a numeric suffix.
 For a custom separator or length limit, use matching options in `isLexid`.
 

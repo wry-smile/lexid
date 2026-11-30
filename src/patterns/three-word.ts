@@ -22,7 +22,7 @@ import {
 } from '../dictionaries/index.js'
 import type { Patterns } from '../types.js'
 
-export const fourSegmentPatterns: Patterns = /* @__PURE__ */ Object.freeze([
+export const threeWordPatterns: Patterns = /* @__PURE__ */ Object.freeze([
   /* @__PURE__ */ Object.freeze([adjectives, colors, animals]),
   /* @__PURE__ */ Object.freeze([adjectives, colors, birds]),
   /* @__PURE__ */ Object.freeze([adjectives, colors, flowers]),
