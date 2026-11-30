@@ -1,0 +1,102 @@
+{
+  "name": "@wry-smile/lexid",
+  "version": "0.1.0",
+  "description": "Composable human-readable identifiers powered by semantic dictionaries and secure randomness.",
+  "keywords": [
+    "dictionary",
+    "human-readable-id",
+    "identifier",
+    "random-name",
+    "slug",
+    "typescript"
+  ],
+  "homepage": "https://github.com/wry-smile/lexid#readme",
+  "bugs": "https://github.com/wry-smile/lexid/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wry-smile/lexid.git"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./dictionaries": {
+      "import": {
+        "types": "./dist/dictionaries.d.mts",
+        "default": "./dist/dictionaries.mjs"
+      },
+      "require": {
+        "types": "./dist/dictionaries.d.cts",
+        "default": "./dist/dictionaries.cjs"
+      }
+    },
+    "./patterns": {
+      "import": {
+        "types": "./dist/patterns.d.mts",
+        "default": "./dist/patterns.mjs"
+      },
+      "require": {
+        "types": "./dist/patterns.d.cts",
+        "default": "./dist/patterns.cjs"
+      }
+    },
+    "./random": {
+      "import": {
+        "types": "./dist/random.d.mts",
+        "default": "./dist/random.mjs"
+      },
+      "require": {
+        "types": "./dist/random.d.cts",
+        "default": "./dist/random.cjs"
+      }
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:package": "node tests/pack-smoke.mjs",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "release": "bumpp --no-push",
+    "release:publish": "pnpm publish",
+    "prepublishOnly": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "bumpp": "^12.3.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "tsdown": "^0.21.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0",
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

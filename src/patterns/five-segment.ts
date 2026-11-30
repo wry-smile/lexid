@@ -1,0 +1,37 @@
+import {
+  adjectives,
+  animals,
+  architecture,
+  birds,
+  categories,
+  colors,
+  domains,
+  materials,
+  modifiers,
+  mythology,
+  nature,
+  nouns,
+  seasons,
+  space,
+  technologies,
+  weather,
+} from '../dictionaries/index.js'
+import type { Patterns } from '../types.js'
+
+export const fiveSegmentPatterns: Patterns = /* @__PURE__ */ Object.freeze([
+  /* @__PURE__ */ Object.freeze([adjectives, colors, nature, animals]),
+  /* @__PURE__ */ Object.freeze([adjectives, colors, nature, birds]),
+  /* @__PURE__ */ Object.freeze([adjectives, colors, materials, nouns]),
+  /* @__PURE__ */ Object.freeze([adjectives, colors, space, nouns]),
+  /* @__PURE__ */ Object.freeze([adjectives, materials, architecture, modifiers]),
+  /* @__PURE__ */ Object.freeze([adjectives, seasons, colors, birds]),
+  /* @__PURE__ */ Object.freeze([adjectives, colors, technologies, domains]),
+  /* @__PURE__ */ Object.freeze([adjectives, categories, domains, modifiers]),
+  /* @__PURE__ */ Object.freeze([adjectives, technologies, domains, modifiers]),
+  /* @__PURE__ */ Object.freeze([adjectives, seasons, nature, animals]),
+  /* @__PURE__ */ Object.freeze([adjectives, seasons, nature, birds]),
+  /* @__PURE__ */ Object.freeze([adjectives, weather, nature, nouns]),
+  /* @__PURE__ */ Object.freeze([adjectives, space, technologies, domains]),
+  /* @__PURE__ */ Object.freeze([adjectives, nature, animals, modifiers]),
+  /* @__PURE__ */ Object.freeze([adjectives, colors, mythology, modifiers]),
+])
