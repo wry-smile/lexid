@@ -1,6 +1,6 @@
 {
   "name": "@wry-smile/lexid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Composable human-readable identifiers powered by semantic dictionaries and secure randomness.",
   "keywords": [
     "dictionary",
